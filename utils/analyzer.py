@@ -155,33 +155,39 @@ class ResumeAnalyzer:
     
     def calculate_score(self, text: str, text_lower: str, sections: Dict[str, bool],
                        found_keywords: List[str], skill_count: int, project_count: int) -> int:
-        """Calculate overall resume score out of 100."""
+        """Calculate overall resume score out of 100 with improved normalization."""
         score = 0
         
-        # Section presence scoring (max 20 points)
-        section_score = sum(20 for present in sections.values() if present)
+        # Section presence scoring (max 20 points) - improved
+        sections_present = sum(1 for present in sections.values() if present)
+        section_score = (sections_present / 4) * 20  # Normalize to 4 sections
         score += min(section_score, 20)
         
-        # Skills scoring (max 20 points)
-        skills_score = (skill_count / 15) * 20  # Normalize to 15 skills = 20 points
+        # Skills scoring (max 20 points) - improved
+        skills_score = (skill_count / 12) * 20  # Normalize to 12 skills = 20 points
         score += min(skills_score, 20)
         
-        # Projects scoring (max 15 points)
-        projects_score = (project_count / 5) * 15  # Normalize to 5 projects = 15 points
+        # Projects scoring (max 15 points) - improved
+        projects_score = (project_count / 4) * 15  # Normalize to 4 projects = 15 points
         score += min(projects_score, 15)
         
-        # Keywords scoring (max 25 points)
-        keywords_score = (len(found_keywords) / 10) * 25  # Normalize to 10 keywords = 25 points
+        # Keywords scoring (max 25 points) - improved
+        keywords_score = (len(found_keywords) / 8) * 25  # Normalize to 8 keywords = 25 points
         score += min(keywords_score, 25)
         
-        # Length optimization (max 20 points)
+        # Length optimization (max 20 points) - improved
         word_count = len(text.split())
-        if 200 <= word_count <= 600:
+        if 250 <= word_count <= 700:
             score += 20
-        elif 100 <= word_count <= 800:
+        elif 150 <= word_count <= 900:
             score += 15
-        elif word_count > 50:
+        elif word_count >= 100:
             score += 10
+        elif word_count >= 50:
+            score += 5
+        
+        logger.debug(f"Score breakdown - Sections: {section_score:.1f}, Skills: {skills_score:.1f}, "
+                    f"Projects: {projects_score:.1f}, Keywords: {keywords_score:.1f}")
         
         return int(min(max(score, 0), 100))
     
