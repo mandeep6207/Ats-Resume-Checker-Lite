@@ -22,24 +22,28 @@ class ResumeAnalyzer:
     def __init__(self):
         """Initialize analyzer with predefined keywords and patterns."""
         
-        # Section keywords for detection
+        # Section keywords for detection (improved patterns)
         self.section_keywords = {
             'Education': [
                 'education', 'academic', 'degree', 'university', 'college',
                 'school', 'bachelor', 'master', 'phd', 'certification',
-                'coursework', 'gpa'
+                'coursework', 'gpa', 'institute', 'b.tech', 'b.s', 'm.s',
+                'diploma', 'bootcamp', 'graduated'
             ],
             'Skills': [
                 'skills', 'technical skills', 'competencies', 'proficiencies',
-                'expertise', 'abilities', 'languages', 'tools'
+                'expertise', 'abilities', 'languages', 'tools', 'programming',
+                'core skills', 'key skills', 'technical proficiencies'
             ],
             'Projects': [
                 'projects', 'portfolio', 'work samples', 'side projects',
-                'personal projects', 'notable projects', 'implementations'
+                'personal projects', 'notable projects', 'implementations',
+                'github', 'portfolio projects', 'featured projects'
             ],
             'Experience': [
                 'experience', 'work experience', 'professional experience',
-                'employment', 'internship', 'positions', 'roles'
+                'employment', 'internship', 'positions', 'roles', 'history',
+                'professional history', 'career', 'job', 'worked'
             ]
         }
         
