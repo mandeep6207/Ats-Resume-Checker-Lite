@@ -35,12 +35,14 @@
                                 <form id="resumeForm" enctype="multipart/form-data">
                                     <!-- Text Area -->
                                     <div class="mb-3">
-                                        <label for="resumeText" class="form-label">Resume Content</label>
+                                        <label for="resumeText" class="form-label">Resume Content <span class="text-danger">*</span></label>
                                         <textarea 
                                             id="resumeText" 
                                             class="form-control form-control-lg" 
                                             rows="10" 
                                             placeholder="Paste your complete resume here... (or upload a PDF/TXT file below)"
+                                            aria-label="Resume text input"
+                                            aria-required="true"
                                             required></textarea>
                                         <small class="text-muted">Minimum 20 characters required</small>
                                     </div>
