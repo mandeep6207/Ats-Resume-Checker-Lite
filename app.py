@@ -1,12 +1,21 @@
 """
 Smart Resume Score Analyzer - Flask Application
-Main application file for resume analysis web service
+Main application file for resume analysis web service with enhanced error handling
 """
 import os
+import logging
 from flask import Flask, render_template, request, jsonify
 from werkzeug.utils import secure_filename
+from werkzeug.exceptions import RequestEntityTooLarge
 from utils.analyzer import ResumeAnalyzer
 import PyPDF2
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 
@@ -21,6 +30,7 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 # Initialize analyzer
 analyzer = ResumeAnalyzer()
+logger.info("ResumeAnalyzer initialized successfully")
 
 
 def allowed_file(filename):
@@ -66,50 +76,77 @@ def analyze():
     - resume_file: File upload (optional, overrides text)
     
     Returns:
-    JSON with analysis results
+    JSON with analysis results or error message
     """
     try:
         resume_text = request.form.get('resume_text', '').strip()
+        
+        # Validate text input
+        if not resume_text:
+            if 'resume_file' not in request.files:
+                logger.warning("No resume text or file provided")
+                return jsonify({
+                    'error': 'Please provide resume text or upload a file.'
+                }), 400
         
         # Check if file was uploaded
         if 'resume_file' in request.files:
             file = request.files['resume_file']
             if file and file.filename and allowed_file(file.filename):
-                filename = secure_filename(file.filename)
-                filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
-                file.save(filepath)
-                
-                # Extract text based on file type
-                if filename.endswith('.pdf'):
-                    extracted_text = extract_text_from_pdf(filepath)
-                else:
-                    extracted_text = extract_text_from_txt(filepath)
-                
-                # Clean up uploaded file
                 try:
-                    os.remove(filepath)
-                except:
-                    pass
-                
-                if extracted_text:
-                    resume_text = extracted_text
-                else:
+                    filename = secure_filename(file.filename)
+                    filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+                    file.save(filepath)
+                    logger.info(f"File uploaded: {filename}")
+                    
+                    # Extract text based on file type
+                    if filename.endswith('.pdf'):
+                        extracted_text = extract_text_from_pdf(filepath)
+                    else:
+                        extracted_text = extract_text_from_txt(filepath)
+                    
+                    # Clean up uploaded file
+                    try:
+                        os.remove(filepath)
+                    except Exception as e:
+                        logger.warning(f"Could not delete temp file: {e}")
+                    
+                    if extracted_text:
+                        resume_text = extracted_text
+                        logger.info("Text extracted from file successfully")
+                    else:
+                        logger.error("Failed to extract text from file")
+                        return jsonify({
+                            'error': 'Failed to extract text from file. Please try another file or paste text directly.'
+                        }), 400
+                except Exception as e:
+                    logger.error(f"File upload error: {str(e)}")
                     return jsonify({
-                        'error': 'Failed to extract text from file. Please try another file or paste text directly.'
+                        'error': f'File upload error: {str(e)}'
                     }), 400
         
-        # Validate that we have resume text
+        # Validate resume text length
         if not resume_text or len(resume_text.strip()) < 20:
+            logger.warning("Resume text too short")
             return jsonify({
                 'error': 'Please provide resume text with at least 20 characters.'
             }), 400
         
+        logger.info(f"Analyzing resume ({len(resume_text)} chars)")
+        
         # Perform analysis
         results = analyzer.analyze(resume_text)
+        logger.info(f"Analysis complete - Score: {results['score']}")
         
         return jsonify(results), 200
     
+    except RequestEntityTooLarge:
+        logger.error("File too large")
+        return jsonify({
+            'error': 'File is too large. Maximum size is 16MB.'
+        }), 413
     except Exception as e:
+        logger.error(f"Analysis error: {str(e)}")
         return jsonify({
             'error': f'An error occurred during analysis: {str(e)}'
         }), 500
@@ -118,23 +155,27 @@ def analyze():
 @app.route('/api/health', methods=['GET'])
 def health():
     """Health check endpoint."""
+    logger.debug("Health check requested")
     return jsonify({'status': 'ok', 'message': 'Smart Resume Score Analyzer is running'}), 200
 
 
 @app.errorhandler(404)
 def not_found(error):
     """Handle 404 errors."""
+    logger.warning(f"404 error: {request.path}")
     return jsonify({'error': 'Endpoint not found'}), 404
 
 
 @app.errorhandler(500)
 def internal_error(error):
     """Handle 500 errors."""
+    logger.error(f"500 error: {str(error)}")
     return jsonify({'error': 'Internal server error'}), 500
 
 
 if __name__ == '__main__':
     # Run development server
+    logger.info("Starting Smart Resume Score Analyzer...")
     app.run(
         debug=True,
         host='127.0.0.1',
