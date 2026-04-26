@@ -4,6 +4,7 @@ Main application file for resume analysis web service with enhanced error handli
 """
 import os
 import logging
+import re
 from flask import Flask, render_template, request, jsonify
 from werkzeug.utils import secure_filename
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -19,6 +20,16 @@ logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 
+# Security headers
+@app.after_request
+def set_security_headers(response):
+    """Add security headers to response."""
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
+    return response
+
 # Configuration
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 UPLOAD_FOLDER = 'uploads'
@@ -31,6 +42,17 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 # Initialize analyzer
 analyzer = ResumeAnalyzer()
 logger.info("ResumeAnalyzer initialized successfully")
+
+
+def sanitize_input(text: str) -> str:
+    """Sanitize user input by removing potentially harmful content."""
+    if not isinstance(text, str):
+        return ""
+    # Remove control characters
+    text = ''.join(char for char in text if ord(char) >= 32 or char in '\n\r\t')
+    # Limit length
+    text = text[:10000]  # Max 10k characters
+    return text
 
 
 def allowed_file(filename):
@@ -80,6 +102,7 @@ def analyze():
     """
     try:
         resume_text = request.form.get('resume_text', '').strip()
+        resume_text = sanitize_input(resume_text)
         
         # Validate text input
         if not resume_text:
