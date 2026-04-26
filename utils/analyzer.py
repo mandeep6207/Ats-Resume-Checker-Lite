@@ -1,9 +1,19 @@
 """
 Resume Analyzer - Core analysis logic for resume scoring and insights
+
+This module provides comprehensive resume analysis including:
+- Section detection (Education, Skills, Projects, Experience)
+- Keyword extraction and matching
+- Resume scoring (0-100 scale)
+- Smart suggestion generation based on missing elements
 """
 import re
 from collections import Counter
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Set
+import logging
+
+# Configure logging
+logger = logging.getLogger(__name__)
 
 
 class ResumeAnalyzer:
