@@ -193,35 +193,43 @@ class ResumeAnalyzer:
     
     def generate_suggestions(self, sections: Dict[str, bool], found_keywords: List[str],
                            skill_count: int, project_count: int, word_count: int) -> List[str]:
-        """Generate actionable improvement suggestions."""
+        """Generate actionable improvement suggestions with priority ranking."""
         suggestions = []
         
-        # Check missing sections
+        # Priority scoring for suggestions
+        priority_list = []
+        
+        # Check missing sections (High priority)
         for section, present in sections.items():
             if not present:
-                suggestions.append(f"✓ Add {section}: {self.suggestion_templates[section]}")
+                priority_list.append((3, f"✓ Add {section}: {self.suggestion_templates[section]}"))
         
-        # Check keyword strength
-        if len(found_keywords) < 5:
-            suggestions.append(f"✓ Keyword Enhancement: {self.suggestion_templates['Keywords']}")
+        # Check keyword strength (High priority)
+        if len(found_keywords) < 6:
+            priority_list.append((3, f"✓ Keyword Enhancement: {self.suggestion_templates['Keywords']}"))
         
-        # Check skill count
+        # Check skill count (Medium priority)
         if skill_count < 5:
-            suggestions.append(f"✓ Skills Section: Consider adding more technical skills and tools you've used.")
+            priority_list.append((2, f"✓ Skills Section: Consider adding more technical skills and tools you've used."))
         
-        # Check projects
+        # Check projects (Medium priority)
         if project_count == 0:
-            suggestions.append(f"✓ Add Projects: {self.suggestion_templates['Projects']}")
+            priority_list.append((2, f"✓ Add Projects: {self.suggestion_templates['Projects']}"))
         
-        # Check length
-        if word_count < 150:
-            suggestions.append(f"✓ Expand Content: {self.suggestion_templates['Length']}")
+        # Check length (Medium priority)
+        if word_count < 200:
+            priority_list.append((2, f"✓ Expand Content: {self.suggestion_templates['Length']}"))
         
-        # Format and structure
+        # Format and structure (Low priority)
         if len(suggestions) < 2:
-            suggestions.append(f"✓ Format & ATS Optimization: {self.suggestion_templates['Format']}")
+            priority_list.append((1, f"✓ Format & ATS Optimization: {self.suggestion_templates['Format']}"))
         
-        return suggestions[:5]  # Return top 5 suggestions
+        # Sort by priority (high to low) and extract suggestions
+        priority_list.sort(key=lambda x: x[0], reverse=True)
+        suggestions = [sug for _, sug in priority_list[:5]]
+        
+        logger.debug(f"Generated {len(suggestions)} suggestions")
+        return suggestions
     
     def analyze(self, resume_text: str) -> Dict:
         """
