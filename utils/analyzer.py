@@ -49,16 +49,18 @@ class ResumeAnalyzer:
         
         # Important technical keywords to look for
         self.important_keywords = {
-            'Python': ['python', 'py'],
-            'Machine Learning': ['machine learning', 'ml', 'deep learning', 'neural network', 'nlp', 'computer vision'],
-            'Data Analysis': ['data analysis', 'analytics', 'tableau', 'power bi', 'data visualization', 'statistical'],
-            'SQL': ['sql', 'database', 'mysql', 'postgresql', 'oracle', 'nosql', 'mongodb'],
-            'Communication': ['communication', 'leadership', 'presentation', 'collaboration', 'team'],
-            'JavaScript': ['javascript', 'js', 'react', 'nodejs', 'angular', 'vue'],
-            'Cloud': ['aws', 'azure', 'gcp', 'cloud', 'docker', 'kubernetes'],
-            'Version Control': ['git', 'github', 'gitlab', 'bitbucket', 'svn'],
-            'API': ['api', 'rest', 'restful', 'graphql', 'json', 'xml'],
-            'DevOps': ['devops', 'ci/cd', 'jenkins', 'deployment', 'infrastructure']
+            'Python': ['python', 'py', 'django', 'flask', 'fastapi', 'pandas', 'numpy'],
+            'Machine Learning': ['machine learning', 'ml', 'deep learning', 'neural network', 'nlp', 'computer vision', 'tensorflow', 'keras', 'pytorch'],
+            'Data Analysis': ['data analysis', 'analytics', 'tableau', 'power bi', 'data visualization', 'statistical', 'statistics', 'excel'],
+            'SQL': ['sql', 'database', 'mysql', 'postgresql', 'oracle', 'nosql', 'mongodb', 't-sql'],
+            'Communication': ['communication', 'leadership', 'presentation', 'collaboration', 'team', 'interpersonal'],
+            'JavaScript': ['javascript', 'js', 'react', 'nodejs', 'angular', 'vue', 'typescript', 'nodejs'],
+            'Cloud': ['aws', 'azure', 'gcp', 'cloud', 'docker', 'kubernetes', 'heroku', 'firebase'],
+            'Version Control': ['git', 'github', 'gitlab', 'bitbucket', 'svn', 'version control'],
+            'API': ['api', 'rest', 'restful', 'graphql', 'json', 'xml', 'endpoint'],
+            'DevOps': ['devops', 'ci/cd', 'jenkins', 'deployment', 'infrastructure', 'automation'],
+            'Mobile': ['ios', 'android', 'mobile', 'react native', 'swift', 'kotlin'],
+            'Web': ['html', 'css', 'web', 'frontend', 'backend', 'fullstack', 'responsive']
         }
         
         # Suggestion templates
