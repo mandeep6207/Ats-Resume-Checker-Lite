@@ -1,6 +1,34 @@
 # Smart Resume Score Analyzer
 
+[![Tests](https://github.com/mandeep6207/Ats-Resume-Checker-Lite/workflows/Tests/badge.svg)](https://github.com/mandeep6207/Ats-Resume-Checker-Lite/actions)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Flask](https://img.shields.io/badge/flask-2.3-blue.svg)](https://flask.palletsprojects.com/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+
 A lightweight, production-ready web application that analyzes resumes and provides intelligent scoring, section detection, keyword analysis, and personalized improvement suggestions.
+
+## 🎯 Features
+
+✅ **Resume Scoring** - Score out of 100 based on 5 key factors  
+✅ **Section Detection** - Identify Education, Skills, Projects, and Experience sections  
+✅ **Keyword Analysis** - Find 12+ technology keywords across categories  
+✅ **Smart Suggestions** - Priority-ranked improvement recommendations  
+✅ **File Upload** - Support for PDF and TXT file uploads  
+✅ **Modern UI** - Responsive Bootstrap 5 interface with smooth animations  
+✅ **No External APIs** - Runs completely locally with no external dependencies  
+✅ **Production Ready** - Docker support, CI/CD pipelines, and comprehensive testing  
+✅ **Well Tested** - Unit tests and integration tests included  
+✅ **Fully Documented** - 7+ documentation files and API docs  
+
+## 🛠️ Tech Stack
+
+- **Backend**: Python 3.9+ with Flask 2.3
+- **Frontend**: HTML5, CSS3, Bootstrap 5, JavaScript
+- **File Processing**: PyPDF2 for PDF extraction
+- **Deployment**: Docker, Docker Compose, Heroku, AWS
+- **Testing**: pytest, unittest
+- **CI/CD**: GitHub Actions
 
 ## 🎯 Features
 
