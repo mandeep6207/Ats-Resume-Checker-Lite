@@ -223,34 +223,3 @@ pip install gunicorn
 gunicorn -w 4 -b 0.0.0.0:5000 app:app
 ```
 
-## 📄 License
-
-This project is open source and available for personal and commercial use.
-
-## 👨‍💻 Development Notes
-
-- All analysis happens locally (no external APIs)
-- No resume data is stored or transmitted
-- Suitable for both beginners and professionals
-- Easy to extend with additional analysis features
-
-## 🤝 Contributing
-
-Feel free to extend the analyzer with:
-- More keyword categories
-- Additional scoring metrics
-- Enhanced PDF extraction
-- Better section detection
-- Custom suggestion templates
-
-## 📞 Support
-
-For issues or questions, check:
-1. Ensure all dependencies are installed: `pip install -r requirements.txt`
-2. Verify Python version: `python --version` (3.7+)
-3. Check if port 5000 is available
-4. Review error messages in terminal
-
----
-
-**Made with ❤️ for job seekers** | No data collection | Completely private
