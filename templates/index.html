@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Score Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="min-vh-100 d-flex flex-column">
+        <!-- Header -->
+        <header class="bg-gradient py-4 shadow-sm">
+            <div class="container">
+                <div class="text-center">
+                    <h1 class="mb-2 display-5 fw-bold">
+                        <span class="text-primary">📄</span> Smart Resume Score Analyzer
+                    </h1>
+                    <p class="text-muted fs-5">Get instant insights and AI-powered suggestions to improve your resume</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow-1 py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <!-- Input Section -->
+                        <div class="card shadow-sm border-0 mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">📝 Paste Your Resume</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="resumeForm" enctype="multipart/form-data">
+                                    <!-- Text Area -->
+                                    <div class="mb-3">
+                                        <label for="resumeText" class="form-label">Resume Content</label>
+                                        <textarea 
+                                            id="resumeText" 
+                                            class="form-control form-control-lg" 
+                                            rows="10" 
+                                            placeholder="Paste your complete resume here... (or upload a PDF/TXT file below)"
+                                            required></textarea>
+                                        <small class="text-muted">Minimum 20 characters required</small>
+                                    </div>
+
+                                    <!-- File Upload -->
+                                    <div class="mb-4">
+                                        <label for="resumeFile" class="form-label">Or Upload a File (Optional)</label>
+                                        <div class="input-group">
+                                            <input 
+                                                type="file" 
+                                                id="resumeFile" 
+                                                class="form-control" 
+                                                accept=".pdf,.txt"
+                                                aria-label="Upload resume file">
+                                            <span class="input-group-text text-muted">PDF or TXT only</span>
+                                        </div>
+                                        <small class="text-muted d-block mt-2">File upload will override pasted text</small>
+                                    </div>
+
+                                    <!-- Buttons -->
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                                            <span class="spinner-border spinner-border-sm me-2 d-none" id="loadingSpinner" role="status" aria-hidden="true"></span>
+                                            <span id="analyzeText">🚀 Analyze Resume</span>
+                                        </button>
+                                        <button type="reset" class="btn btn-outline-secondary btn-lg px-5">
+                                            🔄 Reset
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Results Section (Hidden by default) -->
+                        <div id="resultsSection" class="d-none">
+                            <!-- Score Card -->
+                            <div class="card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">🎯 Resume Score</h5>
+                                </div>
+                                <div class="card-body text-center py-5">
+                                    <div class="score-display mb-4">
+                                        <div class="score-circle mx-auto">
+                                            <span id="scoreValue">0</span>
+                                            <span class="score-max">/100</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress mb-3" style="height: 10px;">
+                                        <div id="scoreBar" class="progress-bar bg-success" role="progressbar" style="width: 0%;"></div>
+                                    </div>
+                                    <p id="scoreDescription" class="text-muted fs-5"></p>
+                                </div>
+                            </div>
+
+                            <!-- Metrics Row -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-3">
+                                    <div class="card shadow-sm border-0 text-center h-100">
+                                        <div class="card-body">
+                                            <h6 class="text-muted">Words</h6>
+                                            <p class="display-6 mb-0" id="wordCount">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card shadow-sm border-0 text-center h-100">
+                                        <div class="card-body">
+                                            <h6 class="text-muted">Skills</h6>
+                                            <p class="display-6 mb-0" id="skillCount">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card shadow-sm border-0 text-center h-100">
+                                        <div class="card-body">
+                                            <h6 class="text-muted">Projects</h6>
+                                            <p class="display-6 mb-0" id="projectCount">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card shadow-sm border-0 text-center h-100">
+                                        <div class="card-body">
+                                            <h6 class="text-muted">Keywords</h6>
+                                            <p class="display-6 mb-0" id="keywordCount">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sections Checklist -->
+                            <div class="card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">✅ Resume Sections</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row" id="sectionsContainer">
+                                        <!-- Dynamically populated -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Keywords Found -->
+                            <div class="card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">🔑 Keywords Found</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="keywordsFound" class="d-flex flex-wrap gap-2">
+                                        <!-- Dynamically populated -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Missing Keywords -->
+                            <div class="card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">⚠️ Keywords to Add</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="keywordsMissing" class="d-flex flex-wrap gap-2">
+                                        <!-- Dynamically populated -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Suggestions -->
+                            <div class="card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">💡 Smart Suggestions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="suggestionsContainer" class="list-group list-group-flush">
+                                        <!-- Dynamically populated -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Error Alert (Hidden by default) -->
+                            <div id="errorAlert" class="alert alert-danger alert-dismissible fade d-none" role="alert">
+                                <strong>Error!</strong>
+                                <span id="errorMessage"></span>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+
+                        <!-- Demo Content (Initial) -->
+                        <div id="demoSection" class="card shadow-sm border-0 bg-light">
+                            <div class="card-body text-center py-5">
+                                <p class="text-muted mb-3">💼 Ready to analyze your resume?</p>
+                                <p class="text-muted small">This tool provides instant analysis without any external APIs or data collection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-light border-top py-4 mt-5">
+            <div class="container text-center">
+                <p class="text-muted mb-0">
+                    <small>Smart Resume Score Analyzer • Made with ❤️ for job seekers • No data is stored or shared</small>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Application JS -->
+    <script>
+        const resumeForm = document.getElementById('resumeForm');
+        const resumeText = document.getElementById('resumeText');
+        const resumeFile = document.getElementById('resumeFile');
+        const resultsSection = document.getElementById('resultsSection');
+        const demoSection = document.getElementById('demoSection');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const analyzeText = document.getElementById('analyzeText');
+        const errorAlert = document.getElementById('errorAlert');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Handle file upload
+        resumeFile.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                // Show filename
+                const fileName = this.files[0].name;
+                console.log('File selected:', fileName);
+            }
+        });
+
+        // Handle form submission
+        resumeForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Validate input
+            const text = resumeText.value.trim();
+            if (!text && !resumeFile.files.length) {
+                showError('Please paste resume text or upload a file');
+                return;
+            }
+
+            // Show loading state
+            loadingSpinner.classList.remove('d-none');
+            analyzeText.textContent = 'Analyzing...';
+            resumeForm.querySelectorAll('button').forEach(btn => btn.disabled = true);
+            errorAlert.classList.add('d-none');
+
+            try {
+                // Prepare form data
+                const formData = new FormData();
+                formData.append('resume_text', text);
+                if (resumeFile.files.length > 0) {
+                    formData.append('resume_file', resumeFile.files[0]);
+                }
+
+                // Send request
+                const response = await fetch('/api/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showError(data.error || 'Analysis failed');
+                    return;
+                }
+
+                // Display results
+                displayResults(data);
+                resultsSection.classList.remove('d-none');
+                demoSection.classList.add('d-none');
+
+                // Scroll to results
+                setTimeout(() => {
+                    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+
+            } catch (error) {
+                showError('Network error: ' + error.message);
+            } finally {
+                // Hide loading state
+                loadingSpinner.classList.add('d-none');
+                analyzeText.textContent = '🚀 Analyze Resume';
+                resumeForm.querySelectorAll('button').forEach(btn => btn.disabled = false);
+            }
+        });
+
+        // Display results
+        function displayResults(data) {
+            // Score
+            const score = data.score;
+            document.getElementById('scoreValue').textContent = score;
+            document.getElementById('scoreBar').style.width = score + '%';
+            document.getElementById('scoreBar').className = 'progress-bar ' + getScoreColor(score);
+            document.getElementById('scoreDescription').textContent = getScoreDescription(score);
+
+            // Metrics
+            document.getElementById('wordCount').textContent = data.metrics.word_count;
+            document.getElementById('skillCount').textContent = data.metrics.skill_count;
+            document.getElementById('projectCount').textContent = data.metrics.project_count;
+            document.getElementById('keywordCount').textContent = data.metrics.keyword_count;
+
+            // Sections
+            const sectionsContainer = document.getElementById('sectionsContainer');
+            sectionsContainer.innerHTML = '';
+            for (const [section, present] of Object.entries(data.sections)) {
+                const icon = present ? '✅' : '❌';
+                const status = present ? 'text-success' : 'text-danger';
+                sectionsContainer.innerHTML += `
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center">
+                            <span class="me-2 ${status}">${icon}</span>
+                            <span class="${status}">${section}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Keywords Found
+            const keywordsFound = document.getElementById('keywordsFound');
+            keywordsFound.innerHTML = '';
+            if (data.keywords_found.length > 0) {
+                data.keywords_found.forEach(keyword => {
+                    keywordsFound.innerHTML += `
+                        <span class="badge bg-success">${keyword}</span>
+                    `;
+                });
+            } else {
+                keywordsFound.innerHTML = '<span class="text-muted">No important keywords found</span>';
+            }
+
+            // Keywords Missing
+            const keywordsMissing = document.getElementById('keywordsMissing');
+            keywordsMissing.innerHTML = '';
+            if (data.keywords_missing.length > 0) {
+                data.keywords_missing.forEach(keyword => {
+                    keywordsMissing.innerHTML += `
+                        <span class="badge bg-warning text-dark">${keyword}</span>
+                    `;
+                });
+            } else {
+                keywordsMissing.innerHTML = '<span class="text-muted">Great! Most keywords are present</span>';
+            }
+
+            // Suggestions
+            const suggestionsContainer = document.getElementById('suggestionsContainer');
+            suggestionsContainer.innerHTML = '';
+            if (data.suggestions.length > 0) {
+                data.suggestions.forEach((suggestion, index) => {
+                    suggestionsContainer.innerHTML += `
+                        <div class="list-group-item py-3 animate-in" style="animation-delay: ${index * 100}ms">
+                            <p class="mb-0">${suggestion}</p>
+                        </div>
+                    `;
+                });
+            } else {
+                suggestionsContainer.innerHTML = '<div class="list-group-item"><p class="mb-0 text-success">✨ Your resume looks great!</p></div>';
+            }
+        }
+
+        // Get score color
+        function getScoreColor(score) {
+            if (score >= 80) return 'bg-success';
+            if (score >= 60) return 'bg-info';
+            if (score >= 40) return 'bg-warning';
+            return 'bg-danger';
+        }
+
+        // Get score description
+        function getScoreDescription(score) {
+            if (score >= 90) return '🌟 Excellent! Your resume is very strong.';
+            if (score >= 80) return '👍 Great! Your resume is well-structured.';
+            if (score >= 70) return '📈 Good! Consider the suggestions below.';
+            if (score >= 50) return '⚠️ Fair! Follow the suggestions to improve.';
+            return '📝 Needs improvement. Check the recommendations below.';
+        }
+
+        // Show error
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorAlert.classList.remove('d-none');
+        }
+
+        // Handle reset
+        resumeForm.addEventListener('reset', function() {
+            resultsSection.classList.add('d-none');
+            demoSection.classList.remove('d-none');
+            errorAlert.classList.add('d-none');
+        });
+
+        // Prevent default file upload behavior
+        document.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+        });
+
+        document.addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.dataTransfer.files.length > 0) {
+                resumeFile.files = e.dataTransfer.files;
+                resumeFile.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+JOHN SMITH
+john.smith@email.com | (555) 123-4567 | linkedin.com/in/johnsmith | github.com/johnsmith
+
+PROFESSIONAL SUMMARY
+Experienced Full-Stack Software Engineer with 5+ years of expertise in building scalable web applications. 
+Proficient in Python, JavaScript, and SQL. Strong background in machine learning and data analysis with proven track record 
+of delivering high-quality solutions. Excellent communication and leadership skills.
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of Technology, Graduated May 2019
+GPA: 3.8/4.0 | Relevant Coursework: Machine Learning, Data Structures, Web Development
+
+PROFESSIONAL EXPERIENCE
+
+Senior Software Engineer
+Tech Solutions Inc., New York, NY | June 2021 - Present
+• Architected and developed scalable microservices using Python and Node.js, serving 1M+ daily users
+• Implemented ML-based recommendation engine using scikit-learn, improving user engagement by 35%
+• Optimized database queries resulting in 40% performance improvement
+• Led team of 5 junior developers on various projects
+• Mentored 3 interns in full-stack development
+
+Software Engineer
+Digital Innovations LLC, Boston, MA | January 2020 - May 2021
+• Developed RESTful APIs using Flask and FastAPI
+• Managed SQL databases (PostgreSQL, MySQL) with complex queries
+• Created data visualization dashboards using Tableau
+• Collaborated with cross-functional teams in Agile environment
+
+Junior Developer
+StartUp Hub, Cambridge, MA | June 2019 - December 2019
+• Developed front-end components using React and JavaScript
+• Wrote unit tests and performed code reviews
+• Participated in CI/CD deployment using Docker and Git
+
+TECHNICAL SKILLS
+Programming Languages: Python, JavaScript, SQL, Java
+Frameworks & Libraries: Flask, React, NumPy, Pandas, Scikit-learn
+Databases: PostgreSQL, MySQL, MongoDB
+Tools & Platforms: Git, Docker, AWS, Tableau, Jenkins, CI/CD
+Cloud & DevOps: Amazon Web Services (EC2, S3, RDS), Docker, Kubernetes basics
+
+PROJECTS
+
+Recommendation Engine
+• Built ML model using Python and scikit-learn predicting user preferences
+• Achieved 92% accuracy using collaborative filtering techniques
+• Integrated with main application serving 50,000+ recommendations daily
+• GitHub: github.com/johnsmith/ml-recommendations
+
+E-Commerce Platform
+• Developed full-stack application using Flask and React
+• Implemented secure payment processing and user authentication
+• Utilized PostgreSQL for data storage and management
+• 10,000+ monthly active users
+
+Data Analysis Dashboard
+• Created interactive dashboard using Tableau and Python
+• Analyzed 5 million+ records of customer data
+• Identified key trends leading to 20% revenue increase
+
+CERTIFICATIONS
+• AWS Certified Cloud Practitioner (2022)
+• Python Data Science Specialization - Coursera (2021)
+
+LANGUAGES
+English (Native), Spanish (Fluent)
+
+ADDITIONAL INFORMATION
+• Open source contributor on GitHub (500+ stars)
+• Regular speaker at tech meetups and conferences
+• Leadership experience in cross-functional teams
